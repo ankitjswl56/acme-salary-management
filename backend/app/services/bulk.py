@@ -25,11 +25,12 @@ sign flip on this one.
 """
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 
 from sqlalchemy import func
 from sqlmodel import Session, select
 
+from app.clock import utc_now
 from app.models import Employee, SalaryRecord
 from app.models.enums import ChangeType, EmployeeStatus
 from app.services.currency import normalize_to_usd
@@ -107,7 +108,7 @@ def apply_bulk_raise(
 
     new_records = []
     skipped_effective_date_before_hire = 0
-    now = datetime.utcnow()
+    now = utc_now()
 
     for row in rows:
         if effective_date < row.hire_date:

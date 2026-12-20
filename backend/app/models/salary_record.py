@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import Index
 from sqlmodel import Field, Relationship, SQLModel
 
+from app.clock import utc_now
 from app.models.enums import ChangeType, enum_column
 
 if TYPE_CHECKING:
@@ -29,6 +30,6 @@ class SalaryRecord(SQLModel, table=True):
     # Kept: recent-changes feed and the payroll trend scan on date alone.
     effective_date: date = Field(index=True)
     change_type: ChangeType = Field(sa_column=enum_column(ChangeType, nullable=False))
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utc_now)
 
     employee: Optional["Employee"] = Relationship(back_populates="salary_records")
