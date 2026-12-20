@@ -90,7 +90,7 @@ from the data model up, not bolted on as an afterthought.
   actually disbursing payments is a materially different (and heavily
   regulated) problem.
 - **Multi-user concurrent write conflict handling** (optimistic locking, etc.) —
-  the brief specifies a single HR Manager persona; this is a reasonable scope
+  the original problem statement specifies a single HR Manager persona; this is a reasonable scope
   cut for that assumption, stated explicitly rather than silently ignored.
 - **Employee self-service portal / notifications** — out of scope per the given
   persona (HR Manager and leadership only, not individual employees).

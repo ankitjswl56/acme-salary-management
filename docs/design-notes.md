@@ -278,8 +278,8 @@ It checks whether the `Employee` table has any rows and, only if it's empty,
 runs the same `seed_core_data()` + `seed_demo_users()` the standalone script
 uses. If data already exists it returns immediately and touches nothing.
 
-Why: the reviewer should get a fully populated dashboard from a single
-`docker compose up`, with no "now run the seed script" step to discover in
+Why: anyone trying the app should get a fully populated dashboard from a
+single `docker compose up`, with no "now run the seed script" step to discover in
 the README. The emptiness check makes this safe on *every* container
 restart — the seed itself clears-then-inserts, so without the guard a
 restart would pointlessly regenerate 10k rows (and reset any manual edits
@@ -312,13 +312,13 @@ never chart-only.
 Why adopt it: the dashboard is the most layout- and component-heavy part of
 the app (cards, data tables, tabs, responsive grid, chart chrome). Hand-
 rolling all of that to a presentable standard is exactly the kind of
-undifferentiated work a mature component library removes, and "clean
-architecture / product thinking" is graded here — a consistent, accessible
-component system reads better than bespoke CSS of uneven polish.
+undifferentiated work a mature component library removes, and a
+consistent, accessible component system reads better than bespoke CSS of
+uneven polish.
 
 Why not retrofit Phases 1–6: those views already work and are visually
-verified. Porting them would be pure churn against a fixed assessment
-deadline with no functional gain. The mixed-styling seam is a conscious,
+verified. Porting them would be pure churn within a fixed time box, with
+no functional gain. The mixed-styling seam is a conscious,
 time-boxed trade — noted here so it's not mistaken for an oversight. If this
 were a real product the rest would follow in a fast-follow pass.
 
@@ -456,7 +456,7 @@ The fix, in order of impact:
 **No response cache.** After 1–4 the endpoint is ~1 window query + a
 `COUNT` + a bounded join + one trend fetch (~0.15s locally against the 10k
 seed). A short-TTL cache would have added a staleness window after a write —
-during a demo a reviewer who adds an employee and reloads would see stale
+during a demo someone who adds an employee and reloads would see stale
 aggregates — for a gain that no longer mattered.
 
 ## NL analytics query: the model selects a function, it never touches data

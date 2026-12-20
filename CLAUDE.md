@@ -11,16 +11,15 @@ rather than quietly doing something different.
 
 Employee salary management software for a 10,000-employee, multi-country
 organization (ACME), for the HR Manager persona (plus Admin and Executive
-Viewer roles — see RBAC below). This is a take-home engineering assessment for
-Incubyte (Software Craftsperson / Python / AI role). Full context, scope, and
-reasoning live in `docs/requirements.md` — read it before starting work if you
-haven't already loaded it this session.
+Viewer roles — see RBAC below). It was built as a time-boxed engineering
+exercise. Full context, scope, and reasoning live in `docs/requirements.md` —
+read it before starting work if you haven't already loaded it this session.
 
-The brief explicitly grades: engineering judgment, product thinking, clean
-architecture, meaningful tests, **intentional and well-documented AI tool use**,
-and **commit history that shows incremental evolution**. Every instruction below
-exists to satisfy one of these grading criteria — treat them as real
-requirements, not nice-to-haves.
+The instructions below exist to keep the work disciplined on five fronts:
+scope and product thinking, clean architecture, meaningful tests,
+**intentional and well-documented AI tool use**, and **commit history that
+shows incremental evolution**. Treat them as real requirements, not
+nice-to-haves.
 
 ## Locked tech stack — do not deviate
 
@@ -91,7 +90,7 @@ current-salary field:
 Implementation: JWT issued on login (email/password, bcrypt-hashed passwords),
 decoded via a FastAPI dependency, role-gated via a `require_role([...])`
 dependency on each protected route. Seed 3 demo users (one per role, same
-demo password) as part of the seed script so the reviewer can log in as each
+demo password) as part of the seed script so anyone running the app can log in as each
 and see access differences directly. Do not build password reset, email
 verification, refresh-token rotation, or SSO — explicitly out of scope.
 
@@ -159,7 +158,7 @@ this reasoning in `docs/design-notes.md` if this feature is built.
 ## Testing philosophy
 
 Prioritize tests on logic with real correctness risk — this is where bugs
-actually hide and where "meaningful tests" (as the brief asks for) matters:
+actually hide, and where I want tests to be meaningful rather than padding:
 - Current-salary resolution (including the future-dated exclusion case)
 - Currency normalization math
 - All 8 aggregation queries, especially the min-group-size suppression logic
@@ -170,13 +169,13 @@ expense of the above. Tests must be fast and deterministic — no reliance on
 real time (`datetime.now()` directly) without a way to inject/mock it, no
 network calls, no flaky ordering.
 
-## Commit discipline — required by the assessment brief, non-negotiable
+## Commit discipline — non-negotiable
 
 Commit after each meaningfully complete unit of work, not in large batches.
 Follow the phase plan below as natural commit checkpoints. Write commit
 messages that explain **why**, not just what changed, where the reasoning
-isn't obvious from the diff alone. Never squash the incremental history before
-submission — the brief explicitly wants to see the evolution, not a single
+isn't obvious from the diff alone. Never squash the incremental history — I
+want the evolution of the project to stay visible, not collapse into a single
 clean final commit.
 
 ## Mid-phase checkpoints (important)

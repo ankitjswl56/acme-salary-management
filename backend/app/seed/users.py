@@ -1,5 +1,5 @@
-"""Demo users — one per role, same shared password, so the reviewer can log
-in as each and see the RBAC differences directly (login itself lands in
+"""Demo users — one per role, same shared password, so anyone running the app
+can log in as each and see the RBAC differences directly (login itself lands in
 Phase 5; this just seeds the accounts ahead of it)."""
 
 from app.models.enums import UserRole

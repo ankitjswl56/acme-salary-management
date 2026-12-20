@@ -1,6 +1,6 @@
 """CSV import for onboarding batches of employees (requirements.md: "CSV
-import for onboarding batches of employees — directly mirrors the brief's
-framing of moving off Excel").
+import for onboarding batches of employees — directly mirrors the original
+problem statement's framing of moving off Excel").
 
 Each row is processed independently and reuses the exact same
 create_employee() / create_salary_record() functions the single-employee
