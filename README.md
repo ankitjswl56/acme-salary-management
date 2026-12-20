@@ -177,3 +177,7 @@ same password:
 aggregate data — individual employee records are blocked). **`admin`
 additionally has the Users page** (`/users`, `/users/*` API) for creating
 accounts and setting roles — `hr_manager` gets 403 there.
+
+## License
+
+Released under the [MIT License](LICENSE).
