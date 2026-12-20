@@ -1,9 +1,43 @@
 # ACME Salary Management
 
-Employee salary management system for a 10,000-employee, multi-country
-organization. See [`docs/requirements.md`](docs/requirements.md) for full
-scope and reasoning, and [`docs/design-notes.md`](docs/design-notes.md) for
-trade-off decisions made along the way.
+A full-stack (FastAPI + React) system for managing pay across a fictional
+10,000-employee, multi-country company. Salary history is append-only, with
+future-dated changes that only become "current" once their date arrives, and
+every record stores its FX rate and USD snapshot so historical figures never
+drift with exchange rates. Three roles (admin, HR manager, read-only
+executive viewer) gate access, and an 8-view analytics dashboard suppresses
+pay averages for groups too small to stay anonymous. A natural-language "ask
+a question" box maps plain English onto those same 8 analytics functions via
+OpenRouter, guarded by a hardcoded free-tier model allowlist and a fixed
+function set, with no SQL and no write path. The database auto-seeds 10,000
+correlated employees on first start, and the code is covered by 190+ backend
+pytest tests plus a Vitest frontend suite.
+
+See [`docs/requirements.md`](docs/requirements.md) for full scope and
+reasoning, and [`docs/design-notes.md`](docs/design-notes.md) for trade-off
+decisions made along the way.
+
+## Screenshots
+
+![Analytics dashboard](docs/screenshots/dashboard.png)
+![Employee list](docs/screenshots/employees.png)
+![Natural-language query](docs/screenshots/nl-query.png)
+
+Demo video: `<link>`
+
+## How this was built
+
+I built this project with AI assistance (Claude Code), directing it phase
+by phase rather than generating it in one go:
+
+- [`CLAUDE.md`](CLAUDE.md) holds the standing instructions I gave the AI:
+  the locked stack, data-model rules, testing priorities and commit
+  discipline.
+- [`docs/ai-log.md`](docs/ai-log.md) records, for every phase, what I asked
+  for, what was produced, what I accepted as-is and what I corrected and
+  why.
+- [`docs/design-notes.md`](docs/design-notes.md) captures the trade-offs
+  and design decisions as they were made.
 
 ## Stack
 
@@ -154,7 +188,8 @@ pytest
 ```
 
 Frontend (Vitest — the NL-query box: submit / ok / out-of-scope / error
-states, and the result-table formatting):
+states and result-table formatting, plus the confirm dialog, bulk-raise and
+Users pages):
 
 ```
 cd frontend
