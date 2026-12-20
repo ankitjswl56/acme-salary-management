@@ -118,8 +118,9 @@ See [`.env.example`](.env.example) for the full list. Key ones:
 
 | Variable | Purpose |
 |---|---|
+| `ENVIRONMENT` | `development` (default). Any other value makes the backend refuse to start unless `JWT_SECRET` is set to a real secret, not empty or a placeholder. |
 | `DATABASE_PATH` | Path to the SQLite database file |
-| `JWT_SECRET` | Secret used to sign auth tokens |
+| `JWT_SECRET` | Secret used to sign auth tokens. The built-in default is for local development only. |
 | `OPENROUTER_API_KEY` | Required only for the stretch NL-query feature (see below). Leave blank and the feature is simply disabled — the rest of the app is unaffected. |
 | `CORS_ORIGINS` | Comma-separated list of allowed frontend origins |
 | `VITE_API_URL` | Backend URL the frontend calls |

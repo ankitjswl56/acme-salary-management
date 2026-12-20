@@ -4,6 +4,7 @@ services:
     ports:
       - "8000:8000"
     environment:
+      - ENVIRONMENT=${ENVIRONMENT:-development}
       - DATABASE_PATH=/data/salary.db
       - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
       - JWT_ALGORITHM=${JWT_ALGORITHM:-HS256}
